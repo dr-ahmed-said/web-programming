@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Gradebook · Lecture 08</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">CET214 · Lecture 08 · JavaScript Functions, Objects &amp; DOM</p>
+      <h1>Mini Gradebook</h1>
+      <p class="lede">
+        Add students, filter by subject, and watch the class average update.
+        Everything is stored in your browser, so your list survives a refresh.
+      </p>
+    </header>
+
+    <main>
+      <section class="stats" aria-label="Class statistics">
+        <article class="stat">
+          <span class="stat-label">Students</span>
+          <strong id="stat-count" class="stat-value">0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Average grade</span>
+          <strong id="stat-average" class="stat-value">0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Passing (≥ 60)</span>
+          <strong id="stat-passing" class="stat-value">0</strong>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="add-title">
+        <div class="panel-heading">
+          <h2 id="add-title">Add a student</h2>
+          <p>Fields marked with <span class="required-mark">*</span> are required.</p>
+        </div>
+
+        <form id="student-form" class="student-form" autocomplete="off">
+          <label class="field field-name">
+            <span>Name <span class="required-mark">*</span></span>
+            <input id="name" name="name" type="text" placeholder="e.g. Salma" maxlength="40" required>
+          </label>
+
+          <label class="field field-grade">
+            <span>Grade <span class="required-mark">*</span></span>
+            <input id="grade" name="grade" type="number" placeholder="0 – 100" min="0" max="100" step="1" required>
+          </label>
+
+          <label class="field field-subject">
+            <span>Subject <span class="required-mark">*</span></span>
+            <input id="subject" name="subject" type="text" placeholder="e.g. Math" maxlength="30" list="subject-options" required>
+            <datalist id="subject-options"></datalist>
+          </label>
+
+          <button type="submit" class="btn btn-primary">Add student</button>
+        </form>
+
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="panel-heading panel-heading-row">
+          <div>
+            <h2 id="list-title">Students</h2>
+            <p id="list-summary" class="list-summary"></p>
+          </div>
+          <button id="sort-button" class="btn btn-ghost" type="button" aria-pressed="false">
+            Sort by grade ↓
+          </button>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Filter students by subject">
+          <span class="chip-label">Filter</span>
+          <div id="filters" class="chips"></div>
+        </div>
+
+        <ul id="list" class="student-list"></ul>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built with plain JavaScript, the DOM, and <code>localStorage</code> — no libraries.</p>
+    </footer>
+  </div>
+</body>
+</html>
