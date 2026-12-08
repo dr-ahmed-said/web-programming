@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradebook Online · Lecture 09</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">CET214 · Lecture 09 · Async JavaScript &amp; AJAX</p>
+      <h1>Gradebook Online</h1>
+      <p class="lede">
+        The students now live on a server. This page loads them with
+        <code>fetch</code>, shows a loading state, handles errors, and saves new
+        students with a JSON <code>POST</code> — all without blocking the page.
+      </p>
+    </header>
+
+    <main>
+      <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+
+      <section class="stats" aria-label="Class statistics">
+        <article class="stat">
+          <span class="stat-label">Students</span>
+          <strong id="stat-count" class="stat-value">0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Average grade</span>
+          <strong id="stat-average" class="stat-value">0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Passing (≥ 60)</span>
+          <strong id="stat-passing" class="stat-value">0</strong>
+        </article>
+        <article class="stat">
+          <span class="stat-label">Subjects</span>
+          <strong id="stat-subjects" class="stat-value">0</strong>
+        </article>
+      </section>
+
+      <section class="panel" aria-labelledby="add-title">
+        <div class="panel-heading">
+          <h2 id="add-title">Add a student</h2>
+          <p>
+            The student is sent to the JSONPlaceholder demo API with
+            <code>POST</code>; the returned <code>id</code> is shown below.
+          </p>
+        </div>
+
+        <form id="student-form" class="student-form" autocomplete="off">
+          <label class="field field-name">
+            <span>Name <span class="required-mark">*</span></span>
+            <input id="name" name="name" type="text" placeholder="e.g. Salma" maxlength="40" required>
+          </label>
+
+          <label class="field field-grade">
+            <span>Grade <span class="required-mark">*</span></span>
+            <input id="grade" name="grade" type="number" placeholder="0 – 100" min="0" max="100" step="1" required>
+          </label>
+
+          <label class="field field-subject">
+            <span>Subject <span class="required-mark">*</span></span>
+            <input id="subject" name="subject" type="text" placeholder="e.g. Math" maxlength="30" list="subject-options" required>
+            <datalist id="subject-options"></datalist>
+          </label>
+
+          <button id="submit-button" type="submit" class="btn btn-primary">Add student</button>
+        </form>
+
+        <p id="form-message" class="message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="panel-heading panel-heading-row">
+          <div>
+            <h2 id="list-title">Students</h2>
+            <p id="list-summary" class="list-summary">Loading…</p>
+          </div>
+          <button id="sort-button" class="btn btn-ghost" type="button" aria-pressed="false">
+            Sort by grade ↓
+          </button>
+        </div>
+
+        <div class="chip-row" role="group" aria-label="Filter students by subject">
+          <span class="chip-label">Filter</span>
+          <div id="filters" class="chips"></div>
+        </div>
+
+        <ul id="list" class="student-list" aria-busy="true"></ul>
+        <p id="empty" class="empty" hidden></p>
+
+        <div class="loader-row">
+          <span class="loader-label">Bonus · reload with</span>
+          <button id="load-async" class="btn btn-ghost btn-small" type="button">
+            async / await
+          </button>
+          <button id="load-then" class="btn btn-ghost btn-small" type="button">
+            .then()
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="weather-title">
+        <div class="panel-heading">
+          <h2 id="weather-title">Weather card <span class="tag">Bonus</span></h2>
+          <p>
+            Two dependent requests: city → coordinates → forecast, using the
+            free Open-Meteo API (no key required).
+          </p>
+        </div>
+
+        <form id="weather-form" class="weather-form" autocomplete="off">
+          <label class="field">
+            <span>City</span>
+            <input id="city" name="city" type="text" placeholder="e.g. Cairo" value="Cairo" required>
+          </label>
+          <button id="weather-button" type="submit" class="btn btn-primary">Get forecast</button>
+        </form>
+
+        <div id="weather-result" class="weather-result" aria-live="polite">
+          <p class="weather-hint">Enter a city to see its current weather.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Run this folder with Live Server (or any static server) — <code>fetch</code>
+        cannot read local files from <code>file://</code>.
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
