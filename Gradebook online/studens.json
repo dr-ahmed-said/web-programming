@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "name": "Wedyan Megahed",
+        "subject": "JavaScript",
+        "grade": 90
+    },
+    {
+        "id": 2,
+        "name": "Mona Ali",
+        "subject": "HTML",
+        "grade": 85
+    },
+    {
+        "id": 3,
+        "name": "Omar Hassan",
+        "subject": "CSS",
+        "grade": 95
+    },
+    {
+        "id": 4,
+        "name": "Sara Ahmed",
+        "subject": "AJAX",
+        "grade": 88
+    },
+    {
+        "id": 5,
+        "name": "Youssef Ali",
+        "subject": "JavaScript",
+        "grade": 92
+    }
+]

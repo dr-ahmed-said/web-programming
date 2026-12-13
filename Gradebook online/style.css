@@ -1,0 +1,147 @@
+/* General Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5fb;
+    color: #263445;
+    min-height: 100vh;
+}
+
+/* Header */
+header {
+    background: linear-gradient(135deg, #173b70, #3478c8);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+/* Main Container */
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+/* Cards */
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+}
+
+.card h2 {
+    color: #2457a7;
+    margin-bottom: 20px;
+    font-size: 21px;
+}
+
+/* Inputs */
+input,
+select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 15px;
+    border: 1px solid #ccd6e3;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: #3478c8;
+    box-shadow: 0 0 5px rgba(52, 120, 200, 0.2);
+}
+
+/* Buttons */
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2865b5;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #17477f;
+}
+
+button:disabled {
+    background: #9ba9bb;
+    cursor: not-allowed;
+}
+
+/* Student List */
+ul {
+    list-style: none;
+}
+
+li {
+    background: #f3f7fc;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-left: 4px solid #3478c8;
+    border-radius: 6px;
+}
+
+/* Messages */
+#status {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #2865b5;
+}
+
+#postMessage,
+#weatherResult {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #23794b;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #65758a;
+    font-size: 14px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}

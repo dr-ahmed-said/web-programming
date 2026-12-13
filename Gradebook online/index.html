@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gradebook Online</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>📚 Gradebook Online</h1>
+        <p>Student Grades Management System</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Loading and Error Messages -->
+        <p id="status">Loading students...</p>
+
+        <!-- Students Section -->
+        <section class="card">
+            <h2>👩‍🎓 Students List</h2>
+            <ul id="studentList"></ul>
+        </section>
+
+        <!-- Add Student Section -->
+        <section class="card">
+            <h2>➕ Add New Student</h2>
+
+            <form id="studentForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter student name"
+                    required
+                >
+
+                <select id="subject" required>
+                    <option value="">Choose Subject</option>
+                </select>
+
+                <input
+                    type="number"
+                    id="grade"
+                    placeholder="Enter grade"
+                    min="0"
+                    max="100"
+                    required
+                >
+
+                <button type="submit" id="addBtn">
+                    Add Student
+                </button>
+
+            </form>
+
+            <p id="postMessage"></p>
+        </section>
+
+        <!-- Weather Bonus -->
+        <section class="card">
+            <h2>🌤️ Weather Forecast</h2>
+
+            <input
+                type="text"
+                id="city"
+                placeholder="Enter city name"
+            >
+
+            <button type="button" id="weatherBtn">
+                Get Weather
+            </button>
+
+            <p id="weatherResult"></p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Gradebook Online | Student Management System</p>
+    </footer>
+
+</body>
+</html>
